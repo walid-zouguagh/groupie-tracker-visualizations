@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <title>{{.Artist.Name}}</title>
+</head>
+
+<body>
+    <!-- Start Image the Background -->
+    <img class="img-bg" src="../static/images/bg.jpg" alt="">
+    <!-- End Image the Background -->
+    <!-- Start header -->
+    <header>
+        <div class="container">
+            <div class="logo"><a href="/">Groupie-Tracker</a></div>
+            <div class="links">
+                <ul>
+                   
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <!-- End header -->
+
+
+    <!-- Start Data -->
+    <div class="data">
+        <div class="container">
+            <!-- Start Button GO Back -->
+            <button onclick="window.location.href='/' ">go to homepage</button>
+            <!-- End Button GO Back -->
+            <div class="content">
+                <div class="title-image">
+                    <img src="{{.Artist.Image}}" alt="">
+                    <h2>{{.Artist.Name}}</h2>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Creation Date :</h3>
+                        <h4>{{.Artist.CreationDate}}</h4>
+                        <hr>
+                        <h3>First Album :</h3>
+                        <h4>{{.Artist.FirstAlbum}}</h4>
+                    </div>
+                    <div class="card">
+                        <h3>Members :</h3>
+                        {{range $val := .Artist.Members}}
+                        <ul>
+                            <li>{{$val}}</li>
+                        </ul>
+
+                        {{end}}
+                    </div>
+                    <div class="card">
+                        <h3>Location :</h3>
+                        {{range $val := .Location.Locations}}
+                        <ul>
+                            <li>{{$val}}</li>
+                        </ul>
+
+                        {{end}}
+                    </div>
+                    <div class="card">
+                        <h3>Date :</h3>
+                        {{range $val := .Date.Dates}}
+                        <ul>
+                            <li>{{$val}}</li>
+                        </ul>
+
+                        {{end}}
+                    </div>
+                    <div class="card">
+                        <h3>Relations :</h3>
+                        {{range $key, $val := .Relation.DatesLocations}}
+                        <h4>{{$key}} :</h4>
+                        <ul>
+                            {{range $val }}
+
+                            <li>{{.}}</li>
+
+                            {{end}}
+                        </ul>
+
+                        {{end}}
+                    </div>
+
+                </div>
+
+
+
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+    <!-- End Data -->
+</body>
+
+</html>

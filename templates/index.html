@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="static/css/style.css">
+    <title>Groupie-Tracker</title>
+</head>
+
+<body>
+    
+    <!-- Start header -->
+    <header>
+        <div class="container">
+            <div class="logo"><a href="/">Groupie-Tracker</a></div>
+            <div class="links">
+                <ul>
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <!-- End header -->
+
+    <!-- Start Slider -->
+    <div class="slider">
+        <div class="container">
+            <h3>Here You can find some  of Your Favourit Artists</h3>
+        </div>
+    </div>
+    <!-- End Slider -->
+
+    <!-- Start Section -->
+    <section>
+        <div class="container">
+            {{range .}}
+                {{if ne .Id 21}}
+                    <a href="artistPage/{{.Id}}">
+                        <article title="{{.Name}}" class="item">
+                            <div class="image">
+                                <img src="{{.Image}}" alt="">
+                            </div>
+                            <div class="info">
+                                <h3> {{.Name}} </h3>
+                                <p> Creation Date : {{.CreationDate}} </p>
+                            </div>
+                        </article>
+                    </a>
+                {{end}}
+            {{end}}
+
+        </div>
+    </section>
+    <!-- End Section -->
+
+    <!-- Start Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; Copyright 2024</p>
+            <p>Create By CEO: Ayoub Draoui And MANAGER: Walid Zouguagh And Raoui Mohamed Amine</p>
+        </div>
+    </footer>
+    <!-- End Footer -->
+
+</body>
+
+</html>

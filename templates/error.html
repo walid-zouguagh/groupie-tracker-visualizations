@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Error</title>
+
+</head>
+
+<body>
+    <!-- Start Image the Background -->
+    <img class="img-bg" src="/static/images/bg.jpg" alt="">
+    <!-- End Image the Background -->
+    <div class="error">
+        <div class="container">
+            <img src="/static/images/oops.png" alt="">
+            <h3> {{.ErrorTxt}} </h3>
+            <button onclick="window.location.href='/' ">go to homepage</button>
+        </div>
+    </div>
+</body>
+
+</html>
